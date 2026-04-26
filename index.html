@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ICICI Marketing Task Manager</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: white;
+      color: #333;
+      padding: 40px;
+    }
+    h1 {
+      color: #f58220;
+    }
+    input, button {
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ICICI Marketing Task Manager</h1>
+
+  <input id="taskInput" placeholder="Describe your task..." />
+  <br/>
+  <button onclick="addTask()">Create Task</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const list = document.getElementById('taskList');
+
+      if (input.value === '') return;
+
+      const li = document.createElement('li');
+      li.innerText = input.value + " (in-progress)";
+      list.appendChild(li);
+
+      input.value = '';
+    }
+  </script>
+
+</body>
+</html>
